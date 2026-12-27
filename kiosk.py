@@ -1,5 +1,5 @@
 """Local inspection prototype. No physical reject output is enabled."""
-import json, os, sqlite3, threading, time, re
+import json, os, sqlite3, threading, time, re, base64
 from pathlib import Path
 from flask import Flask, jsonify, request, Response, render_template
 ROOT = Path(__file__).resolve().parent
@@ -202,7 +202,13 @@ def treinar_imagem():
         state["busy"] = True
     try:
         resultado = ocr._processar_frame(frame, roi="auto", treinamento=True, **{k:r[k] for k in ("lote_mae","tipo_embalagem","fabricacao_esperada","validade_esperada")})
-        resultado.pop("imagem_tratada")
+        imagem_tratada = resultado.pop("imagem_tratada")
+        if resultado["roi_detectada"] is not None:
+            escala = min(1.0, 800 / max(imagem_tratada.shape))
+            previa = cv2.resize(imagem_tratada, None, fx=escala, fy=escala, interpolation=cv2.INTER_AREA) if escala < 1 else imagem_tratada
+            ok, buffer = cv2.imencode(".png", previa)
+            if ok:
+                resultado["imagem_roi"] = base64.b64encode(buffer).decode("ascii")
         return jsonify(resultado)
     finally:
         with lock:
@@ -285,3 +291,4 @@ if __name__=="__main__":
     if os.environ.get("OCR_SIMULATION")!="1":
         threading.Thread(target=sensor_loop,daemon=True).start()
     app.run(host="127.0.0.1",port=5000,threaded=True,use_reloader=False)
+
