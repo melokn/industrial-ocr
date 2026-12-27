@@ -8,9 +8,9 @@ A computer vision prototype for inspecting batch numbers, manufacturing dates an
 
 ## Motivation
 
-This project was inspired by two incidents observed in a pharmaceutical manufacturing environment, described here from firsthand workplace experience without identifying the people or equipment involved.
+This project was inspired by two incidents reported in a pharmaceutical manufacturing environment, described here from workplace experience without identifying the people or equipment involved.
 
-- **Incorrect secondary packaging code:** a batch started with a printed code that differed from its manufacturing order. The discrepancy went unnoticed during line release and subsequent operation and was identified only during the final verification stage. Approximately four hours of production and 8,000 units required secondary packaging rework. The incident also had serious professional consequences for the team involved.
+- **Incorrect secondary packaging code:** a batch started with a printed code that differed from its manufacturing order. The discrepancy went unnoticed during line release and subsequent operation and was identified only during the final verification stage. Approximately 8,000 units produced over four hours required secondary packaging rework. The incident also had serious professional consequences for the team involved.
 - **Incorrect primary packaging code after maintenance:** in a separate incident, an inkjet printer was inadvertently restarted during maintenance. An incorrect code was entered when the equipment was reconfigured, and the discrepancy was not caught when production resumed. It was detected in less than an hour, limiting the amount of rework.
 
 The two incidents illustrate why checking a code at startup alone is insufficient: coding errors can also be introduced during an ongoing process. The goal is to explore continuous, unit-by-unit inspection as an additional layer of verification, rather than replace existing quality procedures.
