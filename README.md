@@ -1,6 +1,6 @@
-# OCR-EMS — Packaging Code Inspection
+# Industrial OCR — Packaging Code Inspection
 
-[Português (Brasil)](README.pt-BR.md) · [Automated tests](https://github.com/melokn/ocr-ems/actions/workflows/tests.yml)
+[Português (Brasil)](README.pt-BR.md) · [Automated tests](https://github.com/melokn/industrial-ocr/actions/workflows/tests.yml)
 
 A computer vision prototype for inspecting batch numbers, manufacturing dates and expiration dates printed on pharmaceutical secondary packaging (cartons). It combines OpenCV, character template matching, asynchronous Tesseract-assisted learning, and a local touchscreen-oriented human–machine interface (HMI).
 
@@ -105,12 +105,11 @@ A library that is incomplete can confuse visually similar glyphs or fail to prop
 - Tesseract OCR executable installed separately for the learning workflow (and available on PATH, or configured via `TESSERACT_CMD`).
 - No Raspberry Pi, sensor or camera is required for the software simulation.
 
-Clone the development branch while it contains the current kiosk implementation:
+Clone the repository:
 
 ```bash
-git clone https://github.com/melokn/ocr-ems.git
-cd ocr-ems
-git switch feature/raspberry-kiosk
+git clone https://github.com/melokn/industrial-ocr.git
+cd industrial-ocr
 python -m venv .venv
 ```
 

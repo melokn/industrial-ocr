@@ -1,6 +1,6 @@
-# OCR-EMS — Inspeção de codificação de embalagens
+# Industrial OCR — Inspeção de codificação de embalagens
 
-[English](README.md) · [Testes automatizados](https://github.com/melokn/ocr-ems/actions/workflows/tests.yml)
+[English](README.md) · [Testes automatizados](https://github.com/melokn/industrial-ocr/actions/workflows/tests.yml)
 
 Protótipo de visão computacional para inspeção de lote, data de fabricação e validade impressos em embalagens secundárias farmacêuticas (cartuchos). Combina OpenCV, comparação de templates de caracteres, aprendizado assíncrono auxiliado pelo Tesseract e uma interface homem-máquina (IHM) local voltada para telas touchscreen.
 
@@ -105,12 +105,11 @@ Uma biblioteca incompleta pode confundir caracteres visualmente semelhantes ou d
 - Executável do Tesseract OCR instalado separadamente para o treinamento (disponível no PATH ou configurado via `TESSERACT_CMD`).
 - A simulação não exige Raspberry Pi, sensor ou câmera.
 
-Clone a branch de desenvolvimento enquanto ela contém a implementação atual da IHM:
+Clone o repositório:
 
 ```bash
-git clone https://github.com/melokn/ocr-ems.git
-cd ocr-ems
-git switch feature/raspberry-kiosk
+git clone https://github.com/melokn/industrial-ocr.git
+cd industrial-ocr
 python -m venv .venv
 ```
 
